@@ -1,0 +1,9 @@
+/* Home 2026-11-10 v16 (index_2026-11-10_v16.html). Local only.
+   The ribbon's text 40% smaller (x 0.6 on fx/home.css's sizes); its band
+   (padding in em) shrinks with it. */
+@media (min-width: 1024px) {
+  html[data-home] .hm-ribbon { font-size: calc(clamp(24px, 2.5 * var(--hm-vw), 48px) * 0.6 * var(--fs, 1) * var(--hm-ez, 1)); }
+}
+@media (max-width: 1023px) {
+  html[data-home] .hm-ribbon { font-size: calc(20px * 0.6 * var(--fs, 1)); }
+}

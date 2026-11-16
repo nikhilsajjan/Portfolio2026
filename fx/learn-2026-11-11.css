@@ -1,0 +1,5 @@
+/* Learn 2026-11-11 (learn_2026-11-11.html). Local only.
+   The side rail names the section you're in, as on CDC: fx/learn.css hid the
+   rail's names (the top bar's relay names it too); this shows them again, the
+   current one and the one under the pointer, as fx/case-fx.css does. */
+.fx-rail a span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: nowrap; }

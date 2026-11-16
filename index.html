@@ -10,8 +10,11 @@
        a slow connection the name and links used to show, vanish and come back.
        It plays even with Reduce Motion on (fx/home.css, app.js). Never left
        hidden: if the scripts fail, everything shows after 6s */
-    document.documentElement.classList.add('hm-loading');
-    setTimeout(function () { document.documentElement.classList.remove('hm-loading'); }, 6000);
+    // v13: the index's thumbnails (?bar=0) skip the opening and its sound
+    if (!/[?&]bar=0/.test(location.search)) {
+      document.documentElement.classList.add('hm-loading');
+      setTimeout(function () { document.documentElement.classList.remove('hm-loading'); }, 6000);
+    }
   </script>
   <style>
     html.hm-loading .hero .name-text, html.hm-loading .hero .role, html.hm-loading .hero .links { visibility: hidden; }
@@ -56,6 +59,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;600;700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=2026-10-20b">
   <link rel="stylesheet" href="fx/home.css?v=2026-11-05b">
+  <!-- Live 2026-11-12: v17.2 (index_2026-11-11_v17.2.html) made the home; the one before is index-previous-2026-11-12.html. v17.2 (2026-11-11): v17.1 with a larger Muvin press panel: TechGraph's article live in a frame. v17.1 (2026-11-11): v17, but scrolling plays the cards: each card with 60% or more of its image on screen plays in colour, the rest dim in grey; hover does nothing. v17 (2026-11-11): videos from videos/high or videos/low by screen; lab cards (but Sketch tales) show their photo zooming in on hover, no loop; CDC film lighter. v16 (2026-11-10): the featured talk plays in its card (click to load YouTube). v15 (2026-11-10): lab rows open their own pages (lab-*.html, CIID text + photos) with images and loops. v14 (2026-11-10): v13 with the mix fixed, bigger view chip on the right. v13 (2026-11-09): project images on the home, loops on hover; ?it= iterations, index home_media_iterations.html -->
+  <link rel="stylesheet" href="fx/home-media-2026-11-09.css?v=5">
+  <link rel="stylesheet" href="fx/home-media-2026-11-10-v14.css?v=2">
+  <link rel="stylesheet" href="fx/home-yt-2026-11-10-v16.css?v=2">
+  <link rel="stylesheet" href="fx/home-2026-11-10-v16.css?v=1">
+  <link rel="stylesheet" href="fx/home-2026-11-11-v17.css?v=10">
+  <link rel="stylesheet" href="fx/text-size-2026-11-12.css?v=1">
+  <link rel="stylesheet" href="fx/home-press-2026-11-11.css?v=2">
+  <link rel="stylesheet" href="fx/home-press-2026-11-11-v17.2.css?v=3">
   <script>
     /* Interactions chosen in the lab (interactions.html), on by default.
        ?fx=id[,id] tries others; ?fx=none turns them all off. Bump V when fx/
@@ -100,8 +112,9 @@
     <main class="column home">
 
       <div class="dots" id="dots" aria-hidden="false">
-        <button class="text-step" type="button" data-step="1" aria-label="Larger text">+a</button>
         <button class="text-step" type="button" data-step="-1" aria-label="Smaller text">-a</button>
+        <button class="text-step-a" type="button" aria-pressed="true" aria-label="Default text size">a</button>
+        <button class="text-step" type="button" data-step="1" aria-label="Larger text">+a</button>
         <button class="toggle" id="theme-toggle" type="button" aria-label="Switch theme">
           <img class="icon-light" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiB2aWV3Qm94PSIwIDAgMTQgMTQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJGcmFtZSA2MCIgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzBfNCkiPgo8cmVjdCB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIGZpbGw9IiMyNDI0MjQiLz4KPGNpcmNsZSBpZD0iRWxsaXBzZSAxIiBjeD0iOS41IiBjeT0iNi41IiByPSIyLjEiIHN0cm9rZT0iIzdCN0I3QiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KPGNpcmNsZSBpZD0iRWxsaXBzZSAyIiBjeD0iNCIgY3k9IjkiIHI9IjEuNiIgc3Ryb2tlPSIjN0I3QjdCIiBzdHJva2Utd2lkdGg9IjAuOCIvPgo8Y2lyY2xlIGlkPSJFbGxpcHNlIDMiIGN4PSI0IiBjeT0iNCIgcj0iMS42IiBzdHJva2U9IiM3QjdCN0IiIHN0cm9rZS13aWR0aD0iMC44Ii8+CjxjaXJjbGUgaWQ9IkVsbGlwc2UgNCIgY3g9IjkiIGN5PSItMSIgcj0iMi42IiBzdHJva2U9IiM3QjdCN0IiIHN0cm9rZS13aWR0aD0iMC44Ii8+CjxjaXJjbGUgaWQ9IkVsbGlwc2UgNiIgY3g9Ii0yIiBjeT0iNyIgcj0iMi42IiBzdHJva2U9IiM3QjdCN0IiIHN0cm9rZS13aWR0aD0iMC44Ii8+CjxjaXJjbGUgaWQ9IkVsbGlwc2UgNSIgY3g9IjkuNSIgY3k9IjE0LjUiIHI9IjMuMSIgc3Ryb2tlPSIjN0I3QjdCIiBzdHJva2Utd2lkdGg9IjAuOCIvPgo8bGluZSBpZD0iTGluZSAxIiB4MT0iMTMuNzQxMiIgeTE9IjcuMjk5ODgiIHgyPSIxMy42MzM1IiB5Mj0iNy40MDc1OSIgc3Ryb2tlPSIjN0I3QjdCIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGxpbmUgaWQ9IkxpbmUgMiIgeDE9IjMuNzYzMjkiIHkxPSIxMi4zNDk2IiB4Mj0iMy42MTY3OCIgeTI9IjEyLjM5MTMiIHN0cm9rZT0iIzdCN0I3QiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxsaW5lIGlkPSJMaW5lIDMiIHgxPSI3LjUwMDAzIiB5MT0iMTAuMzE0OCIgeDI9IjcuNTAwMDIiIHkyPSIxMC41IiBzdHJva2U9IiM3QjdCN0IiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8bGluZSBpZD0iTGluZSA1IiB4MT0iNy44NTU3OSIgeTE9IjIuNjUwMDMiIHgyPSI3LjY1MzkxIiB5Mj0iMi45OTc3MSIgc3Ryb2tlPSIjN0I3QjdCIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGxpbmUgaWQ9IkxpbmUgNiIgeDE9IjExLjYxMTMiIHkxPSIyLjAxODU3IiB4Mj0iMTEuNjExMyIgeTI9IjIuMjAzNzYiIHN0cm9rZT0iIzdCN0I3QiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxsaW5lIGlkPSJMaW5lIDQiIHgxPSIxMS43NTg5IiB5MT0iMTAuMDczNCIgeDI9IjExLjY4MDUiIHkyPSIxMC4yNDExIiBzdHJva2U9IiM3QjdCN0IiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2c+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzBfNCI+CjxyZWN0IHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K" alt="">
           <img class="icon-dark" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJGcmFtZSA2MCI+CjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI0Q4RDhEOCIvPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTUuODc0NSAxNC4wMzE4QzE0LjYzMSAxNS4zMDEgMTIuOTc4NiAxNiAxMS4yMiAxNkM5LjQ2MTQ0IDE2IDcuODA4OTYgMTUuMzAxIDYuNTY1NTMgMTQuMDMxOEM0LjQ3ODE2IDExLjkwMTMgNC40NzgxNiA4LjQzNTI3IDYuNTY1NTMgNi4zMDQ2OEM4LjI2OTgyIDQuNTY1MTEgMTEuMDQyIDQuNTY1MTEgMTIuNzQ2MiA2LjMwNDY4QzEzLjQyMjcgNi45OTUyMyAxMy43OTYzIDcuOTE0MzYgMTMuNzk2MyA4Ljg5MTJDMTMuNzk2MyA5Ljg2ODA1IDEzLjQyMzkgMTAuNzg3MiAxMi43NDYyIDExLjQ3NzdDMTIuMTg4NyAxMi4wNDY4IDExLjQ0NjEgMTIuMzYwOCAxMC42NTY0IDEyLjM2MDhDOS44NjY3NiAxMi4zNjA4IDkuMTI1NDEgMTIuMDQ2OCA4LjU2NjcyIDExLjQ3NzdDOC4xMDM1MSAxMS4wMDQ5IDcuODQ4OTQgMTAuMzc2OSA3Ljg0ODk0IDkuNzA4MDVDNy44NDg5NCA5LjAzOTE1IDguMTAzNTIgOC40MTExOSA4LjU2NjcyIDcuOTM4MzhDOS4zNjU4MyA3LjEyMjczIDEwLjY2NDcgNy4xMjI3MyAxMS40NjM4IDcuOTM4MzhDMTIuMTM2OCA4LjYyNTMzIDEyLjEzNjggOS43NDQxNSAxMS40NjM4IDEwLjQzMTFDMTEuMTg2OCAxMC43MTM4IDEwLjgxNzkgMTAuODcwMiAxMC40MjU0IDEwLjg3MDJDMTAuMDMzIDEwLjg3MDIgOS42NjQwNiAxMC43MTM4IDkuMzg3MDcgMTAuNDMxMUM5LjE0ODk4IDEwLjE4ODEgOS4wMTY5NiA5Ljg2NDQ3IDkuMDE2OTYgOS41MTkyQzkuMDE2OTYgOS4xNzUxMyA5LjE0Nzc5IDguODUxNSA5LjM4NzA3IDguNjA3MzFDOS41NTc5NyA4LjQzMjg3IDkuODM0OTYgOC40MzI4NyAxMC4wMDcgOC42MDczMUMxMC4xNzc5IDguNzgxNzUgMTAuMTc3OSA5LjA2NDQ3IDEwLjAwNyA5LjI0MDExQzkuOTMzOTYgOS4zMTQ3IDkuODkzODggOS40MTMzNSA5Ljg5Mzg4IDkuNTE5MjFDOS44OTM4OCA5LjYyNTA4IDkuOTMzOTYgOS43MjM3MyAxMC4wMDcgOS43OTgzMkMxMC4xMTkgOS45MTI2MSAxMC4yNjc1IDkuOTc1MTcgMTAuNDI2NiA5Ljk3NTE3QzEwLjU4NDYgOS45NzUxNyAxMC43MzQyIDkuOTEyNjEgMTAuODQ2MiA5Ljc5ODMyQzExLjE3NzQgOS40NjAyNSAxMS4xNzc0IDguOTA5MjggMTAuODQ2MiA4LjU3MDAxQzEwLjYyNDYgOC4zNDM4NCAxMC4zMyA4LjIxOTkzIDEwLjAxNjQgOC4yMTk5M0M5LjcwMjkyIDguMjE5OTMgOS40MDgyOCA4LjM0NTA1IDkuMTg2NjkgOC41NzAwMUM4Ljg4OTY3IDguODczMTggOC43MjQ2OCA5LjI3NzQxIDguNzI0NjggOS43MDY4OEM4LjcyNDY4IDEwLjEzNjQgOC44ODg1MSAxMC41NDA2IDkuMTg1NTEgMTAuODQzN0M5LjU3OCAxMS4yNDQ0IDEwLjEwMDEgMTEuNDY1NyAxMC42NTUzIDExLjQ2NTdDMTEuMjEwNCAxMS40NjU3IDExLjczMjUgMTEuMjQ1NiAxMi4xMjUgMTAuODQzN0MxMi42MzY2IDEwLjMyMTYgMTIuOTE4MiA5LjYyNzQ4IDEyLjkxODIgOC44OUMxMi45MTgyIDguMTUxMzUgMTIuNjM2NiA3LjQ1NzIgMTIuMTI1IDYuOTM2MjVDMTAuNzYyNSA1LjU0NTU1IDguNTQ1NiA1LjU0NTU1IDcuMTgyOTkgNi45MzYyNUM1LjQzNzQyIDguNzE3OTcgNS40Mzc0MiAxMS42MTcyIDcuMTgyOTkgMTMuMzk4OUM4LjI2MDI2IDE0LjQ5ODQgOS42OTM0NyAxNS4xMDQ4IDExLjIxNzQgMTUuMTA0OEMxMi43NDE0IDE1LjEwNDggMTQuMTc0NiAxNC40OTg0IDE1LjI1MTkgMTMuMzk4OUMxNS40MjI4IDEzLjIyNDQgMTUuNjk5NyAxMy4yMjQ0IDE1Ljg3MTggMTMuMzk4OUMxNi4wNDI3IDEzLjU3MzMgMTYuMDQyNyAxMy44NTYgMTUuODcxOCAxNC4wMzE3TDE1Ljg3NDUgMTQuMDMxOFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg==" alt="">
@@ -141,7 +154,8 @@
         </h2>
 
         <div class="list" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
-          <div class="row" data-preview="cdc">
+          <!-- v16: the new CDC hero: still (assets/cdc-hero-poster@2x.webp) and its film on hover (assets/cdc-hero-hq.mp4), as loops/cdc-hero-* -->
+          <div class="row" data-preview="cdc" data-hmm-key="cdc-hero">
             <div class="row-head">
               <div class="row-title"><a class="title" href="cdc-w-xendit.html">CDC w Xendit</a><span class="company">Jiva</span></div>
               <span class="tags">Fintech, mobile</span>
@@ -169,9 +183,10 @@
             </div>
             <div class="row-desc"><p>Designed a financial instrument for peer to peer lending where users <em>receive the returns every day.</em></p></div>
           </div>
-          <div class="row" data-wip>
+          <!-- 2026-11-11: Muvin's logo as the card (a still), and its title opens TechGraph's article in a panel (fx/home-press-2026-11-11.js, <dialog id="press-muvin"> below) -->
+          <div class="row" data-hmm-key="muvin" data-hmm-still>
             <div class="row-head">
-              <div class="row-title"><span class="title">Teenage Banking</span><span class="company">Muvin</span><span class="wip">WIP</span></div>
+              <div class="row-title"><a class="title" href="https://techgraph.co/startup/waterbridge-ventures-leads-3-mn-funding-muvin/" target="_blank" rel="noopener" data-press="muvin" aria-haspopup="dialog">Teenage Banking</a><span class="company">Muvin</span></div>
               <span class="tags">Fintech, Mobile, 0&rarr;1</span>
             </div>
             <div class="row-desc"><p>Designed the MVP for Muvin, a neobank for teens and parents, the MVP supported Muvin&rsquo;s <em>$3M pre-Series A raise</em></p></div>
@@ -179,34 +194,40 @@
         </div>
 
         <div class="list lab" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab" hidden>
-          <div class="row">
+          <div class="row" data-hmm-key="lab-giftback" data-hmm-still>
             <div class="row-head">
-              <div class="row-title"><a class="title" href="https://www.ciid.dk/idp-projects/giftback" target="_blank" rel="noopener">GiftBack</a><span class="company">ciid</span></div>
+              <div class="row-title"><a class="title" href="lab-giftback.html">GiftBack</a><span class="company">ciid</span></div>
+              <span class="tags">Final Project</span>
             </div>
           </div>
-          <div class="row">
+          <div class="row" data-hmm-key="lab-party-ci-pazione" data-hmm-still>
             <div class="row-head">
-              <div class="row-title"><a class="title" href="https://www.ciid.dk/idp-projects/party-ci-pazione" target="_blank" rel="noopener">Party ci Pazione</a><span class="company">ciid</span></div>
+              <div class="row-title"><a class="title" href="lab-party-ci-pazione.html">Party ci Pazione</a><span class="company">ciid</span></div>
+              <span class="tags">Service Design</span>
             </div>
           </div>
-          <div class="row">
+          <div class="row" data-hmm-key="lab-sketch-tales">
             <div class="row-head">
-              <div class="row-title"><a class="title" href="https://www.ciid.dk/idp-projects/sketch-tales" target="_blank" rel="noopener">Sketch tales</a><span class="company">ciid</span></div>
+              <div class="row-title"><a class="title" href="lab-sketch-tales.html">Sketch tales</a><span class="company">ciid</span></div>
+              <span class="tags">Tangible User Interfaces</span>
             </div>
           </div>
-          <div class="row">
+          <div class="row" data-hmm-key="lab-insieme-bio" data-hmm-still>
             <div class="row-head">
-              <div class="row-title"><a class="title" href="https://www.ciid.dk/idp-projects/insieme-bio" target="_blank" rel="noopener">Insieme Bio</a><span class="company">ciid</span></div>
+              <div class="row-title"><a class="title" href="lab-insieme-bio.html">Insieme Bio</a><span class="company">ciid</span></div>
+              <span class="tags">Life-Centred Research</span>
             </div>
           </div>
-          <div class="row">
+          <div class="row" data-hmm-key="lab-speakar" data-hmm-still>
             <div class="row-head">
-              <div class="row-title"><a class="title" href="https://www.ciid.dk/idp-projects/speakar" target="_blank" rel="noopener">Speak AR</a><span class="company">ciid</span></div>
+              <div class="row-title"><a class="title" href="lab-speakar.html">Speak AR</a><span class="company">ciid</span></div>
+              <span class="tags">Immersive Experiences</span>
             </div>
           </div>
-          <div class="row">
+          <div class="row" data-hmm-key="lab-coral-reef" data-hmm-still>
             <div class="row-head">
-              <div class="row-title"><a class="title" href="https://www.ciid.dk/idp-projects/coral-reef" target="_blank" rel="noopener">Coral reef</a><span class="company">ciid</span></div>
+              <div class="row-title"><a class="title" href="lab-coral-reef.html">Coral reef</a><span class="company">ciid</span></div>
+              <span class="tags">Intro to Programming</span>
             </div>
           </div>
         </div>
@@ -219,7 +240,8 @@
             </div>
             <div class="row-desc"><p>I built a data set of 9,000 portfolios so Claude could show me the things I hadn&rsquo;t thought of.</p></div>
           </div>
-          <div class="row">
+          <!-- 2026-11-12: its site's home, the dot field following a pointer, in its light and dark modes (recorded; videos/*/home/ai-week-{light,dark}.*) -->
+          <div class="row" data-hmm-key="ai-week">
             <div class="row-head">
               <div class="row-title"><a class="title" href="https://nikhilsajjan.github.io/ai-documentation-website/" target="_blank" rel="noopener">A week of AI shenanigans</a><span class="company">ciid</span></div>
             </div>
@@ -227,7 +249,8 @@
         </div>
 
         <div class="list featured" id="panel-featured" role="tabpanel" aria-labelledby="tab-featured" hidden>
-          <div class="row">
+          <!-- the talk's thumbnail; the Sketch tales film plays on hover (data-hmm-hover: not on scroll, 2026-11-12; phones, which can't hover, play it on scroll) (assets/previews/loops/knob-*.webp, lab-sketch-tales-*.mp4) -->
+          <div class="row" data-hmm-key="knob" data-hmm-loop="lab-sketch-tales" data-hmm-hover data-yt="Lg0l42CJcVY" data-yt-start="1049">
             <div class="row-head">
               <div class="row-title"><a class="title" href="https://www.youtube.com/watch?v=Lg0l42CJcVY&amp;t=1049s" target="_blank" rel="noopener">ChatGPT,<span class="d"> </span><br class="m">but it&rsquo;s a KNOB!?</a><span class="company">Supermoderno<span class="d"> </span><br class="m">&amp; Arduino</span></div>
             </div>
@@ -253,13 +276,57 @@
       </footer>
 
     </main>
+
+    <!-- v17.2: the Muvin press panel shows TechGraph's article on the raise,
+         live in a frame (Nikhil picked B over a VCCircle clipping or quote;
+         VCCircle can't be embedded). The card's title links to the same article
+         (cmd-click opens it). fx/home-press-2026-11-11.js -->
+    <dialog class="press press-big" id="press-muvin" aria-label="TechGraph article: WaterBridge Ventures leads $3 Mn funding for youth-focused neobank muvin">
+      <div class="press-top">
+        <span class="press-src">Press &middot; TechGraph &middot; 12 Jan 2022 &middot; live</span>
+        <button class="press-close" type="button">&times; close</button>
+      </div>
+      <div class="press-scroll">
+        <!-- TechGraph's article, live (it allows framing; VCCircle doesn't). Loads only when the panel opens -->
+        <div class="press-live">
+          <iframe title="TechGraph: WaterBridge Ventures leads $3 Mn funding for youth-focused neobank muvin" data-src="https://techgraph.co/startup/waterbridge-ventures-leads-3-mn-funding-muvin/" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+        </div>
+        <p class="press-line">The MVP I designed supported this <em>pre-Series A raise</em>.</p>
+      </div>
+      <div class="press-actions">
+        <a class="press-go" href="https://techgraph.co/startup/waterbridge-ventures-leads-3-mn-funding-muvin/" target="_blank" rel="noopener">Open on TechGraph &#8599;</a>
+      </div>
+    </dialog>
   </div>
 
   <script src="fx/home.js?v=2026-11-05b"></script>
   <script src="app.js?v=2026-10-29d"></script>
   <script>window.homeGrid && window.homeGrid();</script>
   <script src="fx/home-sound.js?v=2026-11-05a"></script>
-  <script src="fx/home-play.js?v=2026-11-05a"></script>
+  <script src="fx/home-play-2026-11-11-v17.js?v=2"></script>
   <script src="fx/home-postits.js?v=2026-10-30a"></script>
+  <script>
+    // v14 (2026-11-10): the v13 mix Nikhil picked, fixed; ?it= can still try others
+    window.HMM_FIXED = 'cards-2,m-gray,m-dim,m-progress,m-cursor';
+    window.HMM_CURSOR_RIGHT = true;
+    // v17.1: the scroll plays the cards (every one 60%+ on screen), not hover
+    window.HMM_SCROLL60 = true;
+    // live: ignore ?it= and never show the layout switcher
+    window.HMM_LIVE = true;
+  </script>
+  <script src="fx/home-media-list-2026-11-09.js?v=2"></script>
+  <script src="fx/home-media-2026-11-11-v17.js?v=6"></script>
+  <script src="fx/home-yt-2026-11-10-v16.js?v=3"></script>
+  <script src="fx/text-size-2026-11-12.js?v=1"></script>
+  <script src="fx/home-press-2026-11-11.js?v=1"></script>
+  <script>
+    /* v17.2: the press panel's live article loads only once the panel opens */
+    (function () {
+      document.documentElement.setAttribute('data-press', 'b');
+      var d = document.getElementById('press-muvin'), f = d && d.querySelector('.press-live iframe');
+      if (!f) return;
+      new MutationObserver(function () { if (d.open && !f.getAttribute('src')) f.setAttribute('src', f.dataset.src); }).observe(d, { attributes: true, attributeFilter: ['open'] });
+    })();
+  </script>
 </body>
 </html>

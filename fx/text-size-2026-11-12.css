@@ -1,0 +1,9 @@
+/* Text size, site-wide (2026-11-12): -a  a  +a (fx/text-size-2026-11-12.js).
+   The darker chip shows where the page is: a at the default size, -a smaller,
+   +a bigger. It stays dark at the smallest or largest size too, where app.js
+   disables it (it would fade). The grey is the home sequencer's (--hm-ink). */
+:root { --text-step-on: #bcbcbc; }
+[data-theme="dark"] { --text-step-on: #6a6a6a; }
+.text-step-a:not(.text-step) { visibility: hidden; } /* until the script styles it */
+.text-step.is-on, .text-step.is-on:disabled { background: var(--text-step-on); opacity: 1; }
+.text-step-a.is-on { cursor: default; }

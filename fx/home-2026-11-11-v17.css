@@ -1,0 +1,54 @@
+/* Home 2026-11-11 v17 (index_2026-11-11_v17.html). Local only.
+   The lab cards (data-hmm-still, fx/home-media-2026-11-11-v17.js) have no
+   loop: on hover, or in the middle of a phone's screen, the photo eases in a
+   little, slowly, and (m-gray) comes into colour. No progress line. */
+.hmm-media.is-still img { transition: filter 0.5s ease, transform 2.4s cubic-bezier(0.2, 0.6, 0.2, 1); }
+.hmm-media.is-still.is-playing img { transform: scale(1.06); }
+html[data-hmm] .hmm-media.is-still .hmm-bar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hmm-media.is-still.is-playing img { transform: none; }
+}
+
+/* No rule under each card: the images already part them (Nikhil, 2026-11-11) */
+html[data-home][data-hmm] .section.work .list .row.hmm-row { border-bottom: 0; }
+
+/* Wide screens: the tags (Fintech, mobile...) sit at the right end of the
+   title's line, on its baseline, instead of a line of their own (Nikhil,
+   2026-11-11). A long title wraps first; the tags keep to one line. Under
+   1280px they stay under the title, as before. */
+@media (min-width: 1280px) {
+  html[data-home][data-hmm~="cards-2"] .hmm-row .row-head { flex-wrap: nowrap; align-items: baseline; column-gap: 24px; }
+  html[data-home][data-hmm~="cards-2"] .hmm-row .row-head .tags { width: auto; flex: none; margin-left: auto; text-align: right; white-space: nowrap; }
+}
+
+/* Captions run the card's full width and wrap where the card ends, at any
+   screen size: the list's old 640px cap (fx/home.css) broke them early */
+html[data-home][data-hmm] .hmm-row .row-desc p { max-width: none; }
+
+.text-step-a:not(.text-step) { visibility: hidden; } /* until fx/home-2026-11-11-v17.js styles it */
+/* Text size: -a  a  +a (fx/home-2026-11-11-v17.js), all three alike. The
+   darker chip (the sequencer's grey, --hm-ink) shows where the page is: a at
+   the default size, -a smaller, +a bigger. It stays dark at the smallest or
+   largest size too, where app.js disables it (it would fade). */
+.text-step.is-on, .text-step.is-on:disabled { background: var(--hm-ink); opacity: 1; }
+.text-step-a.is-on { cursor: default; }
+
+/* Muvin's card is its logo on flat mint: the photos' 6% zoom moves nothing you
+   can see there, so the logo grows more (same slow ease) to read the same */
+.row[data-hmm-key="muvin"] .hmm-media.is-still.is-playing img { transform: scale(1.14); }
+
+/* (2026-11-12) a card whose loop can't play (Low Power Mode refuses it; with
+   reduced motion none plays) still comes alive: its still in colour, zooming
+   a little where motion is fine (fx/home-media-2026-11-11-v17.js, .is-held) */
+html[data-hmm~="m-gray"] .hmm-media.is-held img { filter: none; }
+.hmm-media.is-held img { transition: filter 0.5s ease, transform 2.4s cubic-bezier(0.2, 0.6, 0.2, 1); transform: scale(1.06); }
+html[data-hmm] .hmm-media.is-held .hmm-bar { display: none; }
+@media (prefers-reduced-motion: reduce) { .hmm-media.is-held img { transform: none; } }
+
+/* DRAFT / WIP sit level with the company name beside them (2026-11-12): on
+   its baseline the bordered box hung below the letters (computers), and on
+   phones it centred on the big title's line instead. Same baseline as the
+   company, lifted so the box centres on its capitals */
+html[data-home] .row-title .wip { align-self: baseline; position: relative; top: -0.16em; }
+/* phones: the company is smaller there; the baseline alone centres the box */
+@media (max-width: 1023px) { html[data-home] .row-title .wip { top: 0; } }

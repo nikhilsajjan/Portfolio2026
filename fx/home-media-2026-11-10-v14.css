@@ -1,0 +1,13 @@
+/* Home 2026-11-10 v14 (index_2026-11-10_v14.html). Local only.
+   v13's mix cards-2 + m-gray + m-dim + m-progress + m-cursor, fixed. The
+   "view ↗" chip is 50% bigger (12px -> 18px type, padding to match) and sits
+   level with the pointer on its right (fx/home-media-2026-11-09.js,
+   HMM_CURSOR_RIGHT), so the pointer never covers it. */
+.hmm-cursor { padding: 4.5px 10.5px; font-size: 18px; line-height: 1.2; }
+
+/* Phones: the featured title read "ChatGPT,but" and "Supermoderno& Arduino"
+   (live too): the home hides the line breaks (.m) but also the spaces that
+   stand in for them (.d). Keep the spaces. */
+@media (max-width: 1023px) {
+  html[data-home] .row-title .d { display: inline; }
+}

@@ -1,0 +1,11 @@
+/* Lab project pages (lab-<slug>.html, tools/build_lab_2026-11-10.py): CIID's
+   text and photos in the case-study layout. The photos follow the text, one
+   under another at the column's width; Sketch tales leads them with its film. */
+
+.lab-page .v2-hero img { width: 100%; height: auto; display: block; }
+.lab-page .case-section { margin-top: 32px; }
+.lab-gallery { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+.lab-gallery img, .lab-gallery video { width: 100%; height: auto; display: block; background: var(--dot); }
+.lab-gallery video { aspect-ratio: 16 / 9; }
+.lab-source { margin-top: 32px; font-size: calc(14px * var(--fs, 1)); line-height: calc(18px * var(--fs, 1)); }
+.lab-source a { color: var(--body); }

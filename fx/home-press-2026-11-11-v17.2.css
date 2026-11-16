@@ -1,0 +1,56 @@
+/* Home 2026-11-11 v17.2 (index_2026-11-11_v17.2.html): the press panel, larger.
+   Over fx/home-press-2026-11-11.css. html[data-press] picks the layout:
+   a = the article clipping, c = headline + a short quote, ac = the clipping
+   with the quote's second line under it. Phones: the panel fills the screen. */
+dialog.press-big { width: min(760px, calc(100vw - 48px)); max-height: calc(100dvh - 48px); display: none; flex-direction: column; overflow: hidden; }
+dialog.press-big[open] { display: flex; }
+.press-big .press-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 20px; border-bottom: 1px solid var(--dot);
+}
+.press-big .press-top .press-src { margin: 0; font-size: calc(12px * var(--fs, 1)); letter-spacing: 0.06em; text-transform: uppercase; }
+.press-big .press-scroll { overflow-y: auto; padding: 20px; flex: 1 1 auto; }
+.press-big .press-clip { margin: 0; }
+.press-big .press-clip img { aspect-ratio: auto; object-fit: contain; background: #fff; border: 1px solid var(--dot); }
+.press-big .press-clip figcaption { margin-top: 6px; font-size: calc(12px * var(--fs, 1)); color: var(--year, var(--muted)); }
+.press-big .press-head { font-size: calc(22px * var(--fs, 1)); line-height: 1.3; }
+.press-big .press-quote { margin: 16px 0 0; padding-left: 16px; border-left: 3px solid var(--accent, #fee63b); }
+.press-big .press-quote p { margin: 0 0 10px; font-size: calc(15px * var(--fs, 1)); line-height: 1.5; font-style: italic; }
+.press-big .press-quote footer { font-size: calc(12px * var(--fs, 1)); color: var(--year, var(--muted)); }
+.press-big .press-line { margin-top: 18px; }
+.press-big .press-actions { margin: 0; padding: 14px 20px; border-top: 1px solid var(--dot); }
+/* local comparison chips */
+.press-modes { display: flex; gap: 4px; }
+.press-modes button { font: inherit; font-size: 11px; padding: 2px 6px; background: var(--dot); color: var(--footer); border: 0; cursor: pointer; }
+.press-modes button[aria-pressed="true"] { background: var(--hm-ink); color: var(--body); }
+
+/* the layouts */
+html[data-press="c"] .press-big .press-clip { display: none; }
+html[data-press="a"] .press-big .press-excerpt { display: none; }
+html[data-press="ac"] .press-big .press-excerpt { margin-top: 20px; }
+/* with the clipping showing, its headline and first lines are already there */
+html[data-press="ac"] .press-big .press-head, html[data-press="ac"] .press-big .press-q1 { display: none; }
+html[data-press="ac"] .press-big .press-quote { margin-top: 0; }
+
+@media (max-width: 767px) {
+  dialog.press-big { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; }
+  .press-big .press-scroll { padding: 16px; }
+  .press-big .press-actions { flex-wrap: wrap; }
+}
+
+/* B: TechGraph's article live in a frame (VCCircle refuses frames). The panel
+   goes as tall as the screen allows; the article scrolls inside it */
+.press-live, .press-src-tg, .press-go-tg { display: none; }
+html[data-press="b"] .press-big .press-live { display: block; }
+html[data-press="b"] .press-big .press-clip,
+html[data-press="b"] .press-big .press-excerpt,
+html[data-press="b"] .press-big .press-src-vcc,
+html[data-press="b"] .press-big .press-go-vcc { display: none; }
+html[data-press="b"] .press-big .press-src-tg, html[data-press="b"] .press-big .press-go-tg { display: inline-block; }
+html[data-press="b"] dialog.press-big { height: calc(100dvh - 48px); }
+html[data-press="b"] .press-big .press-scroll { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+html[data-press="b"] .press-big .press-live { flex: 1 1 auto; min-height: 0; }
+.press-live iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+html[data-press="b"] .press-big .press-line { margin: 0; padding: 12px 20px 0; }
+@media (max-width: 767px) { html[data-press="b"] dialog.press-big { height: 100dvh; } }
+.press-big .press-close { white-space: nowrap; flex: none; }
