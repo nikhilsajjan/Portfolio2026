@@ -102,6 +102,19 @@
     }
   } catch (e) {}
 
+  /* ---------- Back to the tab you came from (2026-12-04) ----------
+     The home page remembers its open tab for the session (see Tabs below), so a
+     page opened from, say, Selected goes back to Selected rather than the tab
+     written in its back link. Without a remembered tab the link stays as it is. */
+  try {
+    var homeTab = !document.querySelector('main.home') && sessionStorage.getItem('home-tab');
+    if (homeTab && /^[a-z]+$/.test(homeTab)) {
+      document.querySelectorAll('a.back').forEach(function (a) {
+        a.setAttribute('href', a.getAttribute('href').replace(/#[^#]*$/, '') + '#' + homeTab);
+      });
+    }
+  } catch (e) {}
+
   /* ---------- Text size: +a / -a in the inner-page top bar ----------
      Reading text scales by --fs; the step is remembered across pages. The
      <head> of each inner page applies the saved step before first paint. */
@@ -283,8 +296,10 @@
   /* ---------- Tabs: work / lab / experiments ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   if (tabs.length) {
+    var rememberTab = function (t) { try { sessionStorage.setItem('home-tab', t.id.replace(/^tab-/, '')); } catch (e) {} };
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
+        rememberTab(tab);
         tabs.forEach(function (t) {
           var on = t === tab;
           t.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -298,6 +313,13 @@
     if (start) {
       start.click();
       start.closest('.section').scrollIntoView({ block: 'center' });
+    } else {
+      // back from an article (the browser's back, not a link): reopen the tab you left
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var was = null; try { was = sessionStorage.getItem('home-tab'); } catch (e) {}
+      var prev = nav && nav.type === 'back_forward' && was && document.getElementById('tab-' + was);
+      if (prev) prev.click();
+      else tabs.forEach(function (t) { if (t.getAttribute('aria-selected') === 'true') rememberTab(t); });
     }
   }
 
