@@ -146,14 +146,61 @@
 
       <section class="section work">
         <h2 class="section-head" role="tablist" aria-label="Project categories">
-          <button class="tab" type="button" role="tab" id="tab-work" aria-controls="panel-work" aria-selected="true">work</button>
-          <button class="tab" type="button" role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="false">lab</button>
+          <!-- 2026-12-01 (the user): selected first and open by default; lab shows as "ciid", writings as "writing" (ids kept, so #lab and #writings back links still work) -->
+          <button class="tab" type="button" role="tab" id="tab-selected" aria-controls="panel-selected" aria-selected="true">selected</button>
+          <button class="tab" type="button" role="tab" id="tab-work" aria-controls="panel-work" aria-selected="false">work</button>
+          <button class="tab" type="button" role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="false">ciid</button>
           <button class="tab" type="button" role="tab" id="tab-experiments" aria-controls="panel-experiments" aria-selected="false">experiments</button>
           <button class="tab" type="button" role="tab" id="tab-featured" aria-controls="panel-featured" aria-selected="false">featured</button>
-          <button class="tab" type="button" role="tab" id="tab-writings" aria-controls="panel-writings" aria-selected="false">writings</button>
+          <button class="tab" type="button" role="tab" id="tab-writings" aria-controls="panel-writings" aria-selected="false">writing</button>
         </h2>
 
-        <div class="list" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
+        <!-- 2026-12-01: Selected (the user), copies of rows from the other tabs, in this order -->
+        <div class="list selected" id="panel-selected" role="tabpanel" aria-labelledby="tab-selected">
+          <div class="row" data-preview="cdc" data-hmm-key="cdc-hero">
+            <div class="row-head">
+              <div class="row-title"><a class="title" href="cdc-w-xendit.html">CDC w Xendit</a><span class="company">Jiva</span></div>
+              <span class="tags">Fintech, mobile</span>
+            </div>
+            <div class="row-desc"><p>Redesigned the cash deposit flow for field agents, <em>cutting human errors by 90%</em></p></div>
+          </div>
+          <div class="row" data-hmm-key="lab-giftback" data-hmm-still>
+            <div class="row-head">
+              <div class="row-title"><a class="title" href="giftback.html">GiftBack</a><span class="company">ciid</span></div>
+              <span class="tags">Final Project</span>
+            </div>
+          </div>
+          <div class="row" data-kind="article" data-preview="askit">
+            <div class="row-head">
+              <div class="row-title"><a class="title" href="just-ask-it.html">Just ask it I say</a><span class="company">Oct 2026</span></div>
+              <span class="tags">5 min read</span>
+            </div>
+            <div class="row-desc"><p>I built a data set of 9,000 portfolios so Claude could show me the things I hadn&rsquo;t thought of.</p></div>
+          </div>
+          <div class="row" data-preview="learn" data-preview-video>
+            <div class="row-head">
+              <div class="row-title"><a class="title" href="learn.html">Learn</a><span class="company">INDmoney</span></div>
+              <span class="tags">Fintech, Mobile</span>
+            </div>
+            <div class="row-desc"><p>Designed an engaging and fast learning experience for users to make them <em>understand simple finance topics</em></p></div>
+          </div>
+          <div class="row" data-wip data-preview="bulk">
+            <div class="row-head">
+              <div class="row-title"><a class="title" href="bulk-download.html">Bulk download</a><span class="company">Pepper Content</span><span class="wip">DRAFT</span></div>
+              <span class="tags">SaaS</span>
+            </div>
+            <div class="row-desc"><p>Turning a manual engineering workaround into a <em>self-serve bulk download feature</em></p></div>
+          </div>
+          <div class="row" data-kind="article" data-preview="figma">
+            <div class="row-head">
+              <div class="row-title"><a class="title" href="figma-to-website.html">Figma to Website</a><span class="company">Oct 2026</span></div>
+              <span class="tags">6 min read</span>
+            </div>
+            <div class="row-desc"><p>A one-time, free-tier setup that I found works for my portfolio or side-project websites.</p></div>
+          </div>
+        </div>
+
+        <div class="list" id="panel-work" role="tabpanel" aria-labelledby="tab-work" hidden>
           <!-- v16: the new CDC hero: still (assets/cdc-hero-poster@2x.webp) and its film on hover (assets/cdc-hero-hq.mp4), as loops/cdc-hero-* -->
           <div class="row" data-preview="cdc" data-hmm-key="cdc-hero">
             <div class="row-head">
@@ -196,7 +243,7 @@
         <div class="list lab" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab" hidden>
           <div class="row" data-hmm-key="lab-giftback" data-hmm-still>
             <div class="row-head">
-              <div class="row-title"><a class="title" href="lab-giftback.html">GiftBack</a><span class="company">ciid</span></div>
+              <div class="row-title"><a class="title" href="giftback.html">GiftBack</a><span class="company">ciid</span></div>
               <span class="tags">Final Project</span>
             </div>
           </div>
@@ -272,7 +319,7 @@
         <div class="line">
           <span><span class="copy"><span class="copy-mark">&copy;</span>2026</span> <span class="sig">nikhil sajjan</span></span>
         </div>
-        <div class="line updated"><span class="visitors" hidden><span class="visitors-n">0</span>&nbsp;<span class="visitors-w">visitors</span><span class="visitors-sep">&nbsp;&nbsp;·&nbsp;&nbsp;</span></span><span>last updated Nov 26</span></div>
+        <div class="line updated"><span class="visitors" hidden><span class="visitors-n">0</span>&nbsp;<span class="visitors-w">visitors</span><span class="visitors-sep">&nbsp;&nbsp;·&nbsp;&nbsp;</span></span><span>last updated December 2026</span></div>
       </footer>
 
     </main>
@@ -300,7 +347,7 @@
   </div>
 
   <script src="fx/home.js?v=2026-11-05b"></script>
-  <script src="app.js?v=2026-10-29d"></script>
+  <script src="app.js?v=2026-12-04a"></script>
   <script>window.homeGrid && window.homeGrid();</script>
   <script src="fx/home-sound.js?v=2026-11-05a"></script>
   <script src="fx/home-play-2026-11-11-v17.js?v=2"></script>

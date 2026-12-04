@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giftback · walkthrough v3 (live)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#242424; --ink:#F2F2F2; --sub:#A7A7A7; --hair:#4F4F4F; --chip:rgba(36,36,36,.72); --card:rgba(36,36,36,.82); }
+  :root[data-theme="light"] { --bg:#ECECEC; --ink:#393939; --sub:#7B7B7B; --hair:#D7D7D7; --chip:rgba(236,236,236,.8); --card:rgba(236,236,236,.86); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); font-family: 'Roboto Mono', ui-monospace, monospace; color: var(--ink); }
+  #stage, #stage canvas { position: fixed; inset: 0; display: block; touch-action: none; }
+  .ui { position: fixed; z-index: 2; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .brand { left: 28px; top: 24px; font-size: 14px; font-weight: 500; }
+  .brand span { opacity: .55; font-weight: 400; }
+  .tools { right: 24px; top: 20px; display: flex; gap: 8px; }
+  .tools button, #back { background: var(--chip); border: 1px solid var(--hair); border-radius: 999px; padding: 7px 14px; font-size: 12px; backdrop-filter: blur(6px); }
+  #back { left: 24px; top: 58px; }
+  /* icon buttons: sound (speaker), microphone access (mic), theme (sun / moon), 2026-11-25 */
+  .tools button.icon { width: 32px; height: 32px; padding: 0; display: inline-grid; place-items: center; }
+  .tools button.icon svg { width: 16px; height: 16px; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tools button.icon:focus-visible { outline: 2px solid #F06A12; outline-offset: 2px; }
+  #mictool.denied { color: #F06A12; border-color: #F06A12; }
+  #mictool.live::after { content: ''; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #F06A12; transform: translate(9px, -9px); }
+  .tools button.icon { position: relative; }
+  /* paused by the button: the scene holds still under a light veil, one button to carry on */
+  #paused { inset: 0; z-index: 3; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 35%, transparent); }
+  #paused[hidden] { display: none; }
+  #unpause { background: var(--card); border: 1px solid var(--hair); border-radius: 999px; padding: 10px 20px; font-size: 13px; backdrop-filter: blur(10px); }
+  #unpause:focus-visible { outline: 2px solid #F06A12; outline-offset: 2px; }
+  .tools { z-index: 4; }
+  .tools button[hidden] { display: none; }
+  #panel { left: 50%; bottom: 22px; transform: translateX(-50%); width: min(520px, calc(100vw - 32px)); background: var(--card); border: 1px solid var(--hair); border-radius: 14px; padding: 16px 20px 14px; backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px); box-shadow: 0 12px 40px rgba(0,0,0,.18); text-align: left; transition: transform .4s, opacity .4s; }
+  #panel.lifting { opacity: 0; transform: translateX(-50%) translateY(16px); pointer-events: none; }
+  #panel.compact { transform: translateX(-50%) translateY(0); padding: 10px 16px; }
+  #kicker { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--sub); margin-bottom: 6px; }
+  #title { font-size: clamp(24px, 3vw, 34px); font-weight: 500; letter-spacing: -.01em; line-height: 1.1; }
+  .prow { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  #cta { flex: none; background: var(--ink); color: var(--bg); border: 0; border-radius: 999px; padding: 9px 14px; font-size: 12px; letter-spacing: .06em; }
+  #hint { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 11px; letter-spacing: .04em; color: var(--sub); line-height: 1.6; }
+  body[data-state="lamp"] #hint { margin: 0; padding: 0; border: 0; }
+  #dots { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  #dots button { background: transparent; border: 1px solid var(--hair); border-radius: 999px; padding: 5px 10px; font-size: 11px; color: var(--sub); }
+  #dots button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  #modes { left: 50%; top: 18px; transform: translateX(-50%); display: flex; background: var(--card); border: 1px solid var(--hair); border-radius: 999px; padding: 3px; backdrop-filter: blur(10px); }
+  #modes button { background: none; border: 0; border-radius: 999px; padding: 6px 12px; font-size: 12px; color: var(--sub); }
+  #modes button.on { background: var(--ink); color: var(--bg); }
+  #modeinfo { left: 50%; top: 60px; transform: translate(-50%, -6px); font-size: 11px; color: var(--sub); opacity: 0; transition: .3s; pointer-events: none; white-space: nowrap; }
+  #modeinfo.show { opacity: 1; transform: translate(-50%, 0); }
+  #layouts { left: 50%; top: 62px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; background: var(--chip); border: 1px solid var(--hair); border-radius: 999px; padding: 3px 3px 3px 12px; font-size: 11px; color: var(--sub); backdrop-filter: blur(6px); }
+  #layouts span { margin-right: 6px; letter-spacing: .06em; }
+  #layouts button { background: none; border: 0; border-radius: 999px; padding: 4px 10px; font-size: 12px; color: var(--sub); }
+  #layouts button.on { background: var(--ink); color: var(--bg); }
+  #ask { opacity: 0; pointer-events: none; transition: opacity .4s, transform .4s; }
+  #ask.show { opacity: 1; pointer-events: auto; }
+  #ask textarea { resize: none; background: transparent; color: var(--ink); border: 0; outline: none; font: 400 14px/1.5 'Roboto Mono', monospace; }
+  #ask textarea::placeholder { color: var(--sub); opacity: .75; }
+  #ask.noq textarea { display: none; }
+  #pressbtn { flex: none; background: #F06A12; color: #fff; border: 0; border-radius: 999px; padding: 10px 16px; font-size: 12px; letter-spacing: .06em; }
+  #askhint { font-size: 11px; letter-spacing: .04em; color: var(--sub); }
+  #askq { display: none; }
+  .askbtns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #mic { background: var(--chip); color: var(--ink); border: 1px solid var(--hair); border-radius: 999px; padding: 9px 14px; font-size: 12px; letter-spacing: .04em; display: inline-flex; align-items: center; gap: 8px; }
+  #mic[hidden] { display: none; }
+  #mic i { width: 8px; height: 8px; border-radius: 50%; background: #F06A12; display: inline-block; }
+  #mic.on { border-color: #F06A12; }
+  #mic.on i { animation: micpulse 1s ease-in-out infinite; }
+  @keyframes micpulse { 50% { opacity: .25; transform: scale(.7); } }
+  #micnote { font-size: 11px; color: #F06A12; margin-top: 6px; }
+  #micnote:empty { display: none; }
+  /* A: one dock at the bottom */
+  body[data-layout="a"] #ask { left: 50%; bottom: 24px; transform: translate(-50%, 10px); width: min(600px, calc(100vw - 32px)); background: var(--card); border: 1px solid var(--hair); border-radius: 16px; padding: 10px 10px 8px 16px; backdrop-filter: blur(14px); box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+  body[data-layout="a"] #ask.show { transform: translate(-50%, 0); }
+  body[data-layout="a"] .askmain { display: flex; gap: 10px; align-items: center; }
+  body[data-layout="a"] #ask textarea { flex: 1; min-height: 44px; }
+  body[data-layout="a"] #ask.noq .askmain { justify-content: center; }
+  body[data-layout="a"] #ask.noq { width: auto; padding: 8px; }
+  body[data-layout="a"] #askhint { margin-top: 4px; }
+  body[data-layout="a"] #ask.noq #askhint { text-align: center; }
+  /* B: a card beside the lamp */
+  body[data-layout^="b"] #ask { right: 28px; top: 50%; transform: translate(10px, -50%); width: min(360px, 40vw); background: var(--card); border: 1px solid var(--hair); border-radius: 16px; padding: 20px; backdrop-filter: blur(14px); box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+  body[data-layout^="b"] #ask.show { transform: translate(0, -50%); }
+  body[data-layout^="b"] #askq { display: block; margin-bottom: 14px; }
+  body[data-layout^="b"] #askq-t { font-size: 22px; font-weight: 500; line-height: 1.25; }
+  body[data-layout^="b"] #askq-s { font-size: 13px; color: var(--sub); line-height: 1.55; margin-top: 8px; }
+  body[data-layout^="b"] .askmain { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  body[data-layout^="b"] #ask textarea { width: 100%; box-sizing: border-box; min-height: 110px; background: var(--chip); border: 1px solid var(--hair); border-radius: 12px; padding: 10px 12px; }
+  body[data-layout^="b"] #ask textarea:focus { border-color: #F06A12; }
+  body[data-layout^="b"] #askhint { margin-top: 10px; }
+  body[data-layout="b2"] #askq-t { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--sub); }
+  body[data-layout="b2"] #askq-s { font-size: 15px; color: var(--ink); line-height: 1.5; margin-top: 6px; }
+  body[data-layout="b2"] #ask.noq textarea { display: none; }
+  /* C: type straight onto the lamp */
+  body[data-layout="c"] #ask { left: 50%; bottom: 22px; transform: translateX(-50%); text-align: center; }
+  body[data-layout="c"] .askmain { display: flex; justify-content: center; }
+  body[data-layout="c"] #ask textarea { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
+  body[data-layout="c"] #pressbtn { background: var(--chip); color: var(--ink); border: 1px solid var(--hair); padding: 7px 14px; backdrop-filter: blur(6px); }
+  body[data-layout="c"] #askhint { margin-top: 8px; }
+  body[data-state="lamp"] #panel { display: none; }
+  body[data-state="lamp"][data-step="done"] #panel { display: block; }
+  #modechip { align-self: center; font-size: 11px; letter-spacing: .04em; color: #F06A12; border: 1px solid rgba(240,106,18,.5); border-radius: 999px; padding: 6px 12px; background: var(--chip); }
+  #caption { right: 28px; bottom: 18px; max-width: min(360px, 40vw); text-align: right; margin: 0; font-size: 11px; line-height: 1.55; color: var(--sub); opacity: 0; transition: opacity .5s; pointer-events: none; }
+  body[data-state="seated"] #caption, body[data-state="leaning"] #caption, body[data-state="lamp"] #caption { opacity: 1; }
+  #pressbtn.rec { background: #C0392B; }
+  #toast { left: 50%; top: 24px; transform: translate(-50%, -8px); background: var(--chip); border: 1px solid var(--hair); border-radius: 999px; padding: 8px 16px; font-size: 12px; opacity: 0; transition: .3s; pointer-events: none; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #paper { inset: 0; display: grid; place-items: center; align-content: center; gap: 18px; background: rgba(20,20,20,.45); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+  #paper.show { opacity: 1; pointer-events: auto; }
+  #paper img { width: min(920px, 92vw, calc((100vh - 150px) * 1.413)); height: auto; display: block; border-radius: 2px; box-shadow: 0 30px 90px rgba(0,0,0,.4); opacity: 0; transition: opacity .45s ease; }
+  #paper.show img { opacity: 1; }
+  #paper .actions { display: flex; gap: 10px; }
+  #paper .actions button { background: var(--card); color: var(--ink); border: 1px solid var(--hair); border-radius: 999px; padding: 9px 16px; font-size: 12px; letter-spacing: .06em; }
+  #paper .cap { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #F2F2F2; opacity: .8; }
+  #loading { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; background: var(--bg); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; transition: opacity .8s; }
+  #loading.gone { opacity: 0; pointer-events: none; }
+  [hidden] { display: none !important; }
+  /* on the portfolio page (?embed=1): the page already names it, and the privacy line sits under the frame */
+  html.embed .brand, html.embed #caption { display: none; }
+</style>
+<script>
+  if (/[?&]embed=1/.test(location.search)) {
+    document.documentElement.classList.add('embed');
+    // on the portfolio page: a scroll over the frame walks the scene and stops
+    // there, so the page behind doesn't move too (outside the frame the page
+    // scrolls as usual). The answer box keeps its own scroll.
+    addEventListener('wheel', function (e) {
+      if (e.target.closest && e.target.closest('#ask')) return;
+      e.preventDefault();
+    }, { passive: false });
+  }
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div class="ui brand">nikhil sajjan <span>/ giftback</span></div>
+<div class="ui tools"><span id="modechip" title="Add ?api=<your Worker URL> to talk to the real AI" hidden>Preview · simulated replies</span><button id="pause" class="icon" type="button"></button><button id="mictool" class="icon" type="button"></button><button id="sound" class="icon" type="button"></button><button id="theme" class="icon" type="button"></button><button id="close" class="icon" type="button" hidden></button></div>
+<div class="ui" id="paused" hidden><button id="unpause" type="button">Paused · carry on</button></div>
+<button class="ui" id="back" hidden></button>
+<div class="ui" id="modeinfo"></div>
+<div class="ui" id="panel">
+  <div class="prow"><div><div id="kicker"></div><div id="title"></div></div><button id="cta" hidden></button></div>
+  <div id="dots" hidden></div>
+  <div id="hint"></div>
+</div>
+<div class="ui" id="ask">
+  <div id="askq"><div id="askq-t"></div><div id="askq-s"></div></div>
+  <div class="askmain"><textarea id="answer" rows="2" placeholder=""></textarea><div class="askbtns"><button id="pressbtn">Press the top</button><button id="mic" hidden></button></div></div>
+  <div id="micnote"></div>
+  <div id="samplenote" hidden></div>
+  <div id="askhint"></div>
+</div>
+<div class="ui" id="toast"></div>
+<p class="ui" id="caption">Your voice is sent to OpenAI to turn it into text and write a reply. Giftback doesn’t save your audio or your words. Please say “my colleague” instead of real names.</p>
+<div class="ui" id="paper">
+  <div class="cap">Fold it, hand it over</div>
+  <img id="paper-img" alt="The printed note: generated art on the left, the feedback on the right">
+  <div class="actions"><button id="download">Download PDF</button><button id="again">Walk again</button></div>
+</div>
+<div id="loading">Walking in&hellip;</div>
+<script>
+  // the live AI (worker/giftback, deployed 2026-11-25). It only answers nikhilsajjan.com and localhost:8765.
+  window.GIFTBACK_API = 'https://giftback-api.nikhil-sajjan-design.workers.dev/api/turn';
+</script>
+<script type="module" src="./app.js?v=10"></script>
+</body>
+</html>

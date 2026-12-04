@@ -1,0 +1,17 @@
+{
+  "_note": "PLACEHOLDER until Nikhil records the real sample session (invented people). Each turn can name an mp3 in this folder as \"audio\" to play the lamp's real voice.",
+  "turns": [
+    {
+      "user": "In Tuesday's review my colleague presented the onboarding flow we built together and didn't mention my part. When the client asked about the research, everyone looked at me and I wasn't ready.",
+      "ai": "As you think about that moment, what are you currently feeling?"
+    },
+    {
+      "user": "Honestly a bit invisible. And frustrated.",
+      "ai": "What would you like to see happen differently, if anything?"
+    },
+    {
+      "user": "Before the next review I'd like us to agree who presents which part.",
+      "ai": "Here's your feedback.\n<<<FEEDBACK>>>\nIn Tuesday's review you presented the onboarding flow we built together, and my part didn't come up. When the client asked about the research, I wasn't ready to jump in. Before the next review, I'd like us to agree who presents which part.\n<<<END_FEEDBACK>>>\nIf you'd like to change anything, just tell me, otherwise press the top of the lamp to print it."
+    }
+  ]
+}

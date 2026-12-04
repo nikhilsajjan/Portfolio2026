@@ -1,0 +1,167 @@
+/* Article guide (2026-11-27): the live articles in ARTICLE-STYLE-GUIDE.md's type
+   and spacing. Local only. Ported from fx/giftback-v2-2026-11-24.css with
+   .gb2 → main.column.ag. Two types, each with its own variables:
+     main.ag-full   the four full articles (headings, sections)
+     main.ag-short  the lab pages (summary, text, a gallery)
+   fx/ag-tune-2026-11-27.js moves these variables with sliders.
+   Sizes go through var(--fs, 1), so -a a +a keeps working.
+   Names: summary (under the title), heading (h2), body (text after a heading),
+   sub heading (h3), sub-body (text after a sub heading), caption, special quote. */
+
+/* ============ Values: the style guide, desktop ============ */
+main.ag {
+  --ag-summary: 16px;  --ag-summary-w: 400;
+  --ag-h2: 48px;       --ag-h2-w: 700;
+  --ag-body: 18px;     --ag-body-w: 400;
+  --ag-h3: 32px;       --ag-h3-w: 500;
+  --ag-subbody: 16px;  --ag-subbody-w: 400;
+  --ag-caption: 12px;  --ag-caption-w: 500;
+  --ag-quote: 20px;    --ag-quote-w: 700;
+  --ag-lh: 1.25;
+  --ag-top: 16px;          /* top nav → title */
+  --ag-section: 240px;     /* between two sections */
+  --ag-h2-body: 16px;      /* heading → body */
+  --ag-body-h3: 42px;      /* body → sub heading */
+  --ag-h2-h3: 24px;        /* heading → sub heading, no body between */
+  --ag-h3-subbody: 16px;   /* sub heading → sub-body */
+  --ag-subbody-h3: 32px;   /* sub-body → next sub heading */
+  --ag-para: 16px;         /* between paragraphs */
+  --ag-quote-gap: 28px;    /* what's above → special quote */
+  --ag-quote-after: 28px;  /* special quote → what follows */
+  --ag-gallery-gap: 16px;  /* lab pages: between pictures */
+  --ag-gallery-top: 40px;  /* lab pages: text → pictures */
+}
+/* ============ Values: the style guide, phone ============ */
+@media (max-width: 767px) {
+  main.ag {
+    --ag-summary: 14px;  --ag-summary-w: 400;
+    --ag-h2: 32px;       --ag-h2-w: 500;
+    --ag-body: 14px;     --ag-body-w: 400;
+    --ag-h3: 20px;       --ag-h3-w: 600;
+    --ag-subbody: 13px;  --ag-subbody-w: 400;
+    --ag-caption: 10px;  --ag-caption-w: 500;
+    --ag-quote: 16px;    --ag-quote-w: 700;
+    --ag-lh: 1.7;
+    --ag-top: 16px;
+    --ag-section: 120px;
+    --ag-h2-body: 24px;
+    --ag-body-h3: 60px;
+    --ag-h2-h3: 32px;
+    --ag-h3-subbody: 14px;
+    --ag-subbody-h3: 40px;
+    --ag-para: 16px;
+    --ag-quote-gap: 16px;
+    --ag-quote-after: 40px;
+    --ag-gallery-gap: 16px;
+    --ag-gallery-top: 40px;
+  }
+}
+
+/* ============ Type ============ */
+/* --ag-text is the size of the text it sits in: body, or sub-body once a sub heading has come */
+main.column.ag .case-section { --ag-text: var(--ag-body); --ag-text-w: var(--ag-body-w); }
+main.column.ag .case-section > h3 ~ * { --ag-text: var(--ag-subbody); --ag-text-w: var(--ag-subbody-w); }
+main.column.ag .case-section h2 { font-weight: var(--ag-h2-w); font-size: calc(var(--ag-h2) * var(--fs, 1)); line-height: 1.33; }
+main.column.ag .case-section h3 { font-weight: var(--ag-h3-w); font-size: calc(var(--ag-h3) * var(--fs, 1)); line-height: 1.3; }
+main.column.ag .case-section :is(p, li) { font-weight: var(--ag-text-w); font-size: calc(var(--ag-text) * var(--fs, 1)); line-height: var(--ag-lh); }
+
+/* ============ Spacing ============ */
+/* flex gaps go to 0 and each kind of step gets its own margin, most general first */
+main.column.ag .case-body { margin-top: 64px; gap: var(--ag-section); }
+main.column.ag .case-section { gap: 0; }
+main.column.ag .case-section .prose { gap: var(--ag-para); }
+main.column.ag .case-section > * + * { margin-top: var(--ag-para); }
+main.column.ag .case-section > * + h3 { margin-top: var(--ag-body-h3); }
+main.column.ag .case-section > h3 ~ h3 { margin-top: var(--ag-subbody-h3); }
+main.column.ag .case-section > h3 + * { margin-top: var(--ag-h3-subbody); }
+main.column.ag .case-section > h2 + * { margin-top: var(--ag-h2-body); }
+main.column.ag .case-section > h2 + h3 { margin-top: var(--ag-h2-h3); }
+
+/* ============ Wide column, big title, summary ============ */
+@media (min-width: 768px) {
+  main.column.ag, main.column.ag.case .topbar { width: 880px; }
+}
+body:has(main.ag) .fx-rail { left: calc(50% - 440px - 200px); }
+@media (max-width: 1399px) { body:has(main.ag) .fx-rail { display: none !important; } }
+main.column.ag .case-head { margin-top: var(--ag-top); margin-bottom: 24px; }
+main.column.ag .case-title-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+main.column.ag .case-title { font-size: clamp(56px, 9vw, 112px); line-height: .9; letter-spacing: .06em; }
+main.column.ag .case-sub { font-weight: var(--ag-summary-w); font-size: calc(var(--ag-summary) * var(--fs, 1)); line-height: 1.5; color: var(--heading); max-width: none; margin-top: 16px; }
+
+/* ============ Captions ============ */
+main.column.ag figcaption { text-align: left; font-weight: var(--ag-caption-w); font-size: calc(var(--ag-caption) * var(--fs, 1)); line-height: 1.3; }
+
+/* ============ Special quote ============ */
+/* Just ask it's closing line takes the special quote style */
+main.column.ag .case-section .essay-closing { font-style: normal; color: var(--heading); font-weight: var(--ag-quote-w); font-size: calc(var(--ag-quote) * var(--fs, 1)); line-height: 1.5; padding: 4px 0 4px 20px; border-left: 2px solid var(--heading); margin-top: var(--ag-quote-gap); margin-bottom: var(--ag-quote-after); }
+
+/* ============ Lab pages ============ */
+main.column.ag .lab-gallery { margin-top: var(--ag-gallery-top); gap: var(--ag-gallery-gap); }
+main.column.ag .lab-source { font-size: calc(var(--ag-caption) * var(--fs, 1)); font-weight: var(--ag-caption-w); }
+
+/* ============ What a slider changes (fx/ag-tune-2026-11-27.js sets html[data-ag-show]) ============ */
+html[data-ag-show] main.ag .case-section > * { position: relative; }
+html:is([data-ag-show="summary"], [data-ag-show="summary-w"]) main.ag .case-sub,
+html:is([data-ag-show="h2"], [data-ag-show="h2-w"]) main.ag .case-section > h2,
+html:is([data-ag-show="h3"], [data-ag-show="h3-w"]) main.ag .case-section > h3,
+html:is([data-ag-show="body"], [data-ag-show="body-w"]) main.ag .case-section > :not(h2, h3, h3 ~ *),
+html:is([data-ag-show="subbody"], [data-ag-show="subbody-w"]) main.ag .case-section > h3 ~ :not(h3),
+html[data-ag-show="lh"] main.ag .case-section > :not(h2, h3),
+html:is([data-ag-show="caption"], [data-ag-show="caption-w"]) main.ag :is(figcaption, .lab-source),
+html:is([data-ag-show="quote"], [data-ag-show="quote-w"]) main.ag .essay-closing,
+html[data-ag-show="gallery-gap"] main.ag .lab-gallery > * { outline: 2px solid #F06A12; outline-offset: 4px; }
+html[data-ag-show="para"] main.ag .case-section .prose > * { outline: 1px dashed #F06A12; outline-offset: 2px; }
+
+html[data-ag-show="top"] main.ag .case-head::before,
+html[data-ag-show="section"] main.ag .case-section + .case-section::before,
+html[data-ag-show="h2-body"] main.ag .case-section > h2 + :not(h3)::before,
+html[data-ag-show="body-h3"] main.ag .case-section > :not(h2) + h3:not(h3 ~ h3)::before,
+html[data-ag-show="h2-h3"] main.ag .case-section > h2 + h3::before,
+html[data-ag-show="h3-subbody"] main.ag .case-section > h3 + *::before,
+html[data-ag-show="subbody-h3"] main.ag .case-section > h3 ~ h3::before,
+html[data-ag-show="gallery-top"] main.ag .lab-gallery::before {
+  content: ''; position: absolute; left: -24px; right: -24px; bottom: 100%; background: rgba(240, 106, 18, .28); pointer-events: none;
+}
+html[data-ag-show="top"] main.ag .case-head,
+html[data-ag-show="section"] main.ag .case-section,
+html[data-ag-show="gallery-top"] main.ag .lab-gallery { position: relative; }
+html[data-ag-show="top"] main.ag .case-head::before { height: var(--ag-top); }
+html[data-ag-show="section"] main.ag .case-section + .case-section::before { height: var(--ag-section); }
+html[data-ag-show="h2-body"] main.ag .case-section > h2 + :not(h3)::before { height: var(--ag-h2-body); }
+html[data-ag-show="body-h3"] main.ag .case-section > :not(h2) + h3:not(h3 ~ h3)::before { height: var(--ag-body-h3); }
+html[data-ag-show="h2-h3"] main.ag .case-section > h2 + h3::before { height: var(--ag-h2-h3); }
+html[data-ag-show="h3-subbody"] main.ag .case-section > h3 + *::before { height: var(--ag-h3-subbody); }
+html[data-ag-show="subbody-h3"] main.ag .case-section > h3 ~ h3::before { height: var(--ag-subbody-h3); }
+html[data-ag-show="gallery-top"] main.ag .lab-gallery::before { height: var(--ag-gallery-top); }
+html:is([data-ag-show="quote-gap"], [data-ag-show="quote-after"]) main.ag .essay-closing { outline: 2px dashed #F06A12; outline-offset: 6px; }
+
+/* ============ Fact box: Role, Duration, Team, Impact (2026-11-28) ============ */
+/* CDC × Xendit and Learn's dl.case-meta, laid out like Giftback's fact box
+   (.gb2-facts): each fact a small label over its value, spread across the
+   width between two lines, wrapping to the next row when they don't fit.
+   Longer values (a team, an impact line) wrap inside their own fact. */
+main.column.ag dl.case-meta { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin: 20px 0 24px; padding: 14px 0; border-top: 1px solid var(--dot); border-bottom: 1px solid var(--dot); letter-spacing: normal; font-size: inherit; line-height: inherit; }
+main.column.ag dl.case-meta .meta-row { display: block; min-width: 0; max-width: 100%; }
+main.column.ag dl.case-meta dt { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--subtitle); white-space: nowrap; }
+main.column.ag dl.case-meta dd { margin: 4px 0 0; font-weight: 400; text-align: left; font-size: calc(13px * var(--fs, 1)); line-height: calc(18px * var(--fs, 1)); color: var(--heading); }
+@media (min-width: 768px) { main.column.ag dl.case-meta { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr) minmax(0, 1fr); gap: 12px 40px; } }
+@media (max-width: 767px) { main.column.ag dl.case-meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 24px; } }
+/* lab pages: three facts (Course, Team, Documented) in the same box */
+@media (min-width: 768px) { main.column.ag dl.case-meta.ag-lab-facts { grid-template-columns: max-content minmax(0, 1fr) max-content; } }
+main.column.ag dl.case-meta dd a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ============ Section numbers (2026-12-01, the user) ============ */
+/* Like Learn (fx/learn.js adds span.learn-num): "01", "02"… before each section
+   heading, in Handjet, muted. Only when the article has two or more sections
+   with headings; Learn keeps its own numbers (h2.learn-numbered), so no doubles. */
+main.column.ag .case-body { counter-reset: ag-sec; }
+main.column.ag .case-body:has(> .case-section > h2 ~ *) .case-section > h2 { counter-increment: ag-sec; }
+main.column.ag .case-body:has(> .case-section > h2):has(> .case-section ~ .case-section > h2) .case-section > h2:not(.learn-numbered) { display: flex; gap: 12px; align-items: baseline; }
+main.column.ag .case-body:has(> .case-section > h2):has(> .case-section ~ .case-section > h2) .case-section > h2:not(.learn-numbered)::before {
+  content: counter(ag-sec, decimal-leading-zero);
+  font-family: 'Handjet', 'Roboto Mono', monospace;
+  font-variation-settings: "ELGR" 1, "ELSH" 2;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}

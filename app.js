@@ -464,7 +464,7 @@
     box.className = 'row-inline';
     if (link) {
       box.setAttribute('href', link.getAttribute('href'));
-      var kind = row.closest('#panel-writings, #panel-experiments') ? 'article' : 'case study';
+      var kind = row.dataset.kind || (row.closest('#panel-writings, #panel-experiments') ? 'article' : 'case study'); // rows in Selected say their kind (2026-12-04)
       box.setAttribute('aria-label', link.textContent.trim() + ' — open ' + kind);
     }
     var media = document.createElement(previewIsVideo(row, true) ? 'video' : 'img');
@@ -510,7 +510,7 @@
   }
 
   // experiments: only rows with artwork, so a plain outside link still opens on tap
-  document.querySelectorAll('#panel-work .row, #panel-experiments .row[data-preview], #panel-writings .row').forEach(function (row) {
+  document.querySelectorAll('#panel-selected .row, #panel-work .row, #panel-experiments .row[data-preview], #panel-writings .row').forEach(function (row) {
     row.addEventListener('click', function (e) {
       if (!inlineOK.matches) return;
       // first tap opens the row rather than following its link; a second tap

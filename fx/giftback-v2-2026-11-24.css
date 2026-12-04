@@ -1,0 +1,237 @@
+/* Giftback v2 (2026-11-24): the layouts picked from giftback_page_index_2026-11-24.html,
+   baked into the markup of giftback_2026-11-24_v2.html under main.gb2:
+   wide column, big title, fact box, wide pictures, airy spacing, pull quotes,
+   cards, the build as numbered steps, younger and older side by side.
+   Local only.
+
+   Sizes and spaces are variables so fx/giftback-tune-2026-11-24.js can move
+   them with sliders; desktop (768px and wider) and phone have their own set.
+   Sizes still go through var(--fs, 1), so -a a +a keeps working. */
+
+/* The names, as the user uses them:
+   summary   = the lines under the Giftback title
+   heading   = a section's title (h2: Where it started, What I found…)
+   body      = the text right after a heading
+   sub heading = h3 (What was going on…)
+   sub-body  = the text after a sub heading */
+/* desktop values set by the user with the panel, 2026-11-24 */
+:root {
+  --gb2-summary: 16px;       /* summary, under the title */
+  --gb2-h2: 48px;            /* heading */
+  --gb2-body: 18px;          /* body */
+  --gb2-h3: 32px;            /* sub heading */
+  --gb2-subbody: 16px;       /* sub-body */
+  --gb2-caption: 12px;       /* captions under pictures */
+  --gb2-lh: 1.25;            /* line height of body and sub-body */
+  --gb2-top: 16px;           /* top nav → Giftback */
+  --gb2-section: 240px;      /* between two sections */
+  --gb2-h2-body: 16px;       /* heading → body */
+  --gb2-body-h3: 42px;       /* body → sub heading */
+  --gb2-h2-h3: 24px;         /* heading → sub heading, when there's no body between */
+  --gb2-h3-subbody: 16px;    /* sub heading → sub-body */
+  --gb2-subbody-h3: 32px;    /* sub-body → next sub heading */
+  --gb2-para: 16px;          /* between paragraphs */
+  /* font weights (Roboto Mono, 100 to 700) */
+  --gb2-summary-w: 400;
+  --gb2-h2-w: 700;
+  --gb2-body-w: 400;
+  --gb2-h3-w: 500;
+  --gb2-subbody-w: 400;
+  --gb2-caption-w: 500;
+  /* special quote: the insight, the HMW statement and any line set apart like them (2026-11-26) */
+  --gb2-quote: 20px;
+  --gb2-quote-w: 700;
+  --gb2-quote-gap: 28px;     /* what's above → the special quote */
+  --gb2-quote-after: 28px;   /* the special quote → what follows */
+}
+@media (max-width: 767px) {
+  /* the user's phone values, 2026-11-26 */
+  :root {
+    --gb2-summary: 14px;
+    --gb2-h2: 32px;
+    --gb2-body: 14px;
+    --gb2-h3: 20px;
+    --gb2-subbody: 13px;
+    --gb2-caption: 10px;
+    --gb2-lh: 1.7;
+    --gb2-top: 16px;
+    --gb2-section: 120px;
+    --gb2-h2-body: 24px;
+    --gb2-body-h3: 60px;
+    --gb2-h2-h3: 32px;
+    --gb2-h3-subbody: 14px;
+    --gb2-subbody-h3: 40px;
+    --gb2-para: 16px;
+    --gb2-summary-w: 400;
+    --gb2-h2-w: 500;
+    --gb2-body-w: 400;
+    --gb2-h3-w: 600;
+    --gb2-subbody-w: 400;
+    --gb2-caption-w: 500;
+    --gb2-quote: 16px;
+    --gb2-quote-w: 700;
+    --gb2-quote-gap: 16px;
+    --gb2-quote-after: 40px;
+  }
+}
+
+/* ============ Type ============ */
+/* --gb2-text is the size of the text it sits in: body, or sub-body once a sub heading has come */
+.gb2 .case-section { --gb2-text: var(--gb2-body); --gb2-text-w: var(--gb2-body-w); }
+.gb2 .case-section > h3 ~ * { --gb2-text: var(--gb2-subbody); --gb2-text-w: var(--gb2-subbody-w); }
+.gb2 .case-section h2 { font-weight: var(--gb2-h2-w); font-size: calc(var(--gb2-h2) * var(--fs, 1)); line-height: 1.33; }
+.gb2.essay .case-section h3 { font-weight: var(--gb2-h3-w); font-size: calc(var(--gb2-h3) * var(--fs, 1)); line-height: 1.3; }
+.gb2.essay .case-section p, .gb2.essay .case-section li { font-weight: var(--gb2-text-w); font-size: calc(var(--gb2-text) * var(--fs, 1)); line-height: var(--gb2-lh); }
+
+/* ============ Spacing ============ */
+/* the flex gaps go to 0 and each kind of step gets its own margin, most general first */
+.gb2 .case-body { margin-top: 64px; gap: var(--gb2-section); }
+.gb2.essay .case-section { gap: 0; }
+.gb2.essay .case-section .prose { gap: var(--gb2-para); }
+.gb2 .case-section > * + * { margin-top: var(--gb2-para); }
+.gb2 .case-section > * + h3 { margin-top: var(--gb2-body-h3); }
+.gb2 .case-section > h3 ~ h3 { margin-top: var(--gb2-subbody-h3); }
+.gb2 .case-section > h3 + * { margin-top: var(--gb2-h3-subbody); }
+.gb2 .case-section > h2 + * { margin-top: var(--gb2-h2-body); }
+.gb2 .case-section > h2 + h3 { margin-top: var(--gb2-h2-h3); }
+
+/* ============ What a slider changes (fx/giftback-tune-2026-11-24.js sets html[data-gb2-show]) ============ */
+html[data-gb2-show] .gb2 .case-section > * { position: relative; }
+html:is([data-gb2-show="summary"], [data-gb2-show="summary-w"]) .gb2 .case-sub,
+html:is([data-gb2-show="h2"], [data-gb2-show="h2-w"]) .gb2 .case-section > h2,
+html:is([data-gb2-show="h3"], [data-gb2-show="h3-w"]) .gb2 .case-section > h3,
+html:is([data-gb2-show="body"], [data-gb2-show="body-w"]) .gb2 .case-section > :not(h2, h3, h3 ~ *),
+html:is([data-gb2-show="subbody"], [data-gb2-show="subbody-w"]) .gb2 .case-section > h3 ~ :not(h3),
+html[data-gb2-show="lh"] .gb2 .case-section > :not(h2, h3),
+html:is([data-gb2-show="caption"], [data-gb2-show="caption-w"]) .gb2 figcaption { outline: 2px solid #F06A12; outline-offset: 4px; }
+/* a space shows as an orange band above the thing it pushes down */
+html[data-gb2-show="top"] .gb2 .case-head::before,
+html[data-gb2-show="section"] .gb2 .case-section + .case-section::before,
+html[data-gb2-show="h2-body"] .gb2 .case-section > h2 + :not(h3)::before,
+html[data-gb2-show="body-h3"] .gb2 .case-section > :not(h2) + h3:not(h3 ~ h3)::before,
+html[data-gb2-show="h2-h3"] .gb2 .case-section > h2 + h3::before,
+html[data-gb2-show="h3-subbody"] .gb2 .case-section > h3 + *::before,
+html[data-gb2-show="subbody-h3"] .gb2 .case-section > h3 ~ h3::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 100%; pointer-events: none; background: rgba(240, 106, 18, .28);
+}
+html[data-gb2-show="section"] .gb2 .case-section + .case-section::before { height: var(--gb2-section); }
+html[data-gb2-show="section"] .gb2 .case-section { position: relative; }
+html[data-gb2-show="top"] .gb2 .case-head { position: relative; }
+html[data-gb2-show="top"] .gb2 .case-head::before { height: var(--gb2-top); }
+html[data-gb2-show="h2-body"] .gb2 .case-section > h2 + :not(h3)::before { height: var(--gb2-h2-body); }
+html[data-gb2-show="body-h3"] .gb2 .case-section > :not(h2) + h3:not(h3 ~ h3)::before { height: var(--gb2-body-h3); }
+html[data-gb2-show="h2-h3"] .gb2 .case-section > h2 + h3::before { height: var(--gb2-h2-h3); }
+html[data-gb2-show="h3-subbody"] .gb2 .case-section > h3 + *::before { height: var(--gb2-h3-subbody); }
+html[data-gb2-show="subbody-h3"] .gb2 .case-section > h3 ~ h3::before { height: var(--gb2-subbody-h3); }
+/* between paragraphs: each paragraph gets a dashed outline, the space is what sits between them */
+html[data-gb2-show="para"] .gb2 .case-section .prose > * { outline: 1px dashed #F06A12; outline-offset: 2px; }
+
+/* ============ Wide column ============ */
+@media (min-width: 768px) {
+  .gb2.column, .gb2.case .topbar { width: 880px; }
+}
+.fx-rail { left: calc(50% - 440px - 200px); }
+@media (max-width: 1399px) { .fx-rail { display: none !important; } }
+
+/* ============ Big title and the fact box ============ */
+.gb2 .case-head { margin-top: var(--gb2-top); margin-bottom: 24px; }
+.gb2 .case-title-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+.gb2 .case-title { font-size: clamp(56px, 9vw, 112px); line-height: .9; letter-spacing: .06em; }
+.gb2 .case-sub { font-weight: var(--gb2-summary-w); font-size: calc(var(--gb2-summary) * var(--fs, 1)); line-height: 1.5; color: var(--heading); max-width: none; margin-top: 16px; }
+
+/* each fact on one line, spread across the width; on narrow screens they wrap to the next row */
+.gb2-facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin: 20px 0 0; padding: 14px 0; border-top: 1px solid var(--dot); border-bottom: 1px solid var(--dot); }
+.gb2-facts div { min-width: 0; }
+.gb2-facts dt { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--subtitle); }
+.gb2-facts dd { margin: 4px 0 0; white-space: nowrap; font-size: calc(13px * var(--fs, 1)); line-height: calc(18px * var(--fs, 1)); color: var(--heading); }
+
+/* ============ Pictures ============ */
+/* every picture and placeholder stays at the text's width (2026-11-24); the
+   experience (its own width, fx/giftback-2026-11-23.css) is the one wide thing */
+
+/* ============ Captions ============ */
+/* size and weight from the panel; the experience's caption is as wide as the
+   text (2026-11-25), centred under the wider experience */
+.gb2 .v2-fig figcaption { text-align: left; font-size: calc(var(--gb2-caption) * var(--fs, 1)); line-height: 1.3; font-weight: var(--gb2-caption-w); }
+.gb2 .gb-try figcaption { width: min(880px, 100%); }
+
+/* ============ Special quote (the insight, the HMW statement) ============ */
+/* one style for both: size, weight and the space before and after it; the
+   paragraph gap is taken off so the panel's number is the real space.
+   Right under a sub heading (the insight), the space goes on the block above it. */
+.gb2 .case-section > h3 + .prose:has(> .gb2-special:first-child) { margin-top: var(--gb2-quote-gap); }
+.gb2.essay .case-section .prose > p.gb2-quote.gb2-special { margin: calc(var(--gb2-quote-gap) - var(--gb2-para)) 0 calc(var(--gb2-quote-after) - var(--gb2-para)); font-size: calc(var(--gb2-quote) * var(--fs, 1)); }
+.gb2.essay .case-section .prose > p.gb2-quote.gb2-special:first-child { margin-top: 0; }
+.gb2 .gb2-special strong { font-weight: var(--gb2-quote-w); }
+html:is([data-gb2-show="quote"], [data-gb2-show="quote-w"]) .gb2 .gb2-special { outline: 2px solid #F06A12; outline-offset: 4px; }
+html:is([data-gb2-show="quote-gap"], [data-gb2-show="quote-after"]) .gb2 .gb2-special { position: relative; }
+html[data-gb2-show="quote-gap"] .gb2 .gb2-special::before,
+html[data-gb2-show="quote-after"] .gb2 .gb2-special::after { content: ''; position: absolute; left: -24px; right: -24px; background: rgba(240, 106, 18, .28); pointer-events: none; }
+html[data-gb2-show="quote-gap"] .gb2 .gb2-special::before { bottom: 100%; height: var(--gb2-quote-gap); }
+html[data-gb2-show="quote-after"] .gb2 .gb2-special::after { top: 100%; height: var(--gb2-quote-after); }
+
+/* ============ Pull quotes ============ */
+.gb2 .prose p.gb2-quote { margin: 12px 0; padding: 4px 0 4px 20px; border-left: 2px solid var(--heading); }
+.gb2.essay .case-section .prose p.gb2-quote { font-size: calc(var(--gb2-text) * 1.12 * var(--fs, 1)); line-height: 1.5; }
+.gb2-quote strong { font-weight: 500; color: var(--heading); }
+
+/* ============ Cards ============ */
+.gb2-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gb2-cards > p { margin: 0; padding: 16px; border: 1px solid var(--dot); border-radius: 8px; }
+.gb2-cards > p > strong:first-child { display: block; margin-bottom: 8px; color: var(--heading); }
+.gb2 ul.gb2-chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.gb2.essay .case-section ul.gb2-chips li { padding: 4px 12px; border: 1px solid var(--dot); border-radius: 999px; font-size: calc(12px * var(--fs, 1)); }
+/* the constraints as square boxes, three to a row (two on phones) */
+.gb2 ul.gb2-chips.gb2-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 16px; border-top: 1px solid var(--heading); border-left: 1px solid var(--heading); }
+.gb2.essay .case-section ul.gb2-boxes li { display: flex; align-items: flex-end; min-height: 88px; padding: 12px 14px; border: 0; border-right: 1px solid var(--heading); border-bottom: 1px solid var(--heading); border-radius: 0; color: var(--heading); font-size: calc(var(--gb2-text) * var(--fs, 1)); line-height: 1.3; }
+@media (max-width: 767px) { .gb2 ul.gb2-chips.gb2-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gb2.essay .case-section ul.gb2-boxes li { min-height: 64px; } }
+
+/* ============ Picture pairs in the steps ============ */
+/* both pictures of a pair take the same shape (--pair-ar on the pair), cropped to fill it */
+.gb2 .gb-pair.gb2-match > * { aspect-ratio: var(--pair-ar); height: auto; }
+.gb2 .gb-pair.gb2-match > .shot img { object-fit: cover; }
+/* step 5: a wide photo beside an upright video, the columns sized so both stand the same height */
+.gb2 .gb-pair.gb2-fit > .shot:first-child { aspect-ratio: 16 / 9; }
+.gb2 .gb-pair.gb2-fit > .shot:first-child img { object-fit: cover; }
+.gb2 .gb2-clip { aspect-ratio: 9 / 16; background: var(--hm-ink, #242424); }
+.gb2 .gb2-clip video { object-fit: cover; }
+@media (min-width: 601px) { .gb2 .gb-pair.gb2-fit { grid-template-columns: 16fr 5.0625fr; } }
+@media (max-width: 600px) { .gb2 .gb2-clip { width: 60%; justify-self: center; } }
+
+/* the presentation film after the Overview, at the text's width */
+.gb2 .gb2-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+
+/* ============ Folded part: what happened when people used it ============ */
+/* no lines around it; the chevron sits right after the words so it reads as "open this" */
+.gb2 .gb2-more > summary { list-style: none; display: inline-flex; align-items: center; gap: 10px; padding: 4px 0; cursor: pointer; color: var(--heading); font-weight: 500; font-size: calc(var(--gb2-subbody) * var(--fs, 1)); line-height: 1.4; }
+.gb2 .gb2-more > summary::-webkit-details-marker { display: none; }
+.gb2 .gb2-more > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-right: 4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform 200ms ease; }
+.gb2 .gb2-more[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.gb2 .gb2-more > summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.gb2 .gb2-more > .prose { margin-top: var(--gb2-para); }
+@media (prefers-reduced-motion: reduce) { .gb2 .gb2-more > summary::after { transition: none; } }
+
+/* ============ Sub headings in the left rail (fx/giftback-rail-2026-11-25.js) ============ */
+.fx-rail a.gb2-sub { transform: translate(-1px, -50%); gap: 12px; font-size: 11px; line-height: 14px; }
+.fx-rail a.gb2-sub::before { width: 3px; height: 3px; }
+.fx-rail a.gb2-sub span { padding-left: 2px; }
+/* the sub headings of the section being read show their names */
+.fx-rail a.gb2-sub[aria-current="true"] span { opacity: 1; color: var(--body); }
+/* while a sub heading shows its name, the section's name steps aside so they don't overlap */
+.fx-rail.gb2-sub-on a:not(.gb2-sub)[aria-current="true"]:not(:hover) span { opacity: 0; }
+.gb2 ul.gb2-cards-3 { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+.gb2 ul.gb2-cards-3 li { padding: 14px; border: 1px solid var(--dot); border-radius: 8px; }
+.gb2 ul.gb2-cards-3 li strong { display: block; margin-bottom: 6px; color: var(--heading); }
+@media (max-width: 600px) { .gb2-cards, .gb2 ul.gb2-cards-3 { grid-template-columns: 1fr; } }
+
+/* ============ The build as numbered steps ============ */
+.gb2 .gb2-steps { list-style: none; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 24px; }
+.gb2-steps > li { counter-increment: step; position: relative; padding-left: 44px; }
+.gb2-steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; border: 1px solid var(--heading); color: var(--heading); background: var(--bg); z-index: 1; }
+.gb2-steps > li:not(:last-child)::after { content: ''; position: absolute; left: 14px; top: 28px; bottom: -24px; width: 1px; background: var(--dot); }
+.gb2-steps .v2-fig figcaption { text-align: left; }
+
+/* ============ Younger and older side by side ============ */
+.gb2-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.gb2-two > p { margin: 0; }
+@media (max-width: 600px) { .gb2-two { grid-template-columns: 1fr; } }

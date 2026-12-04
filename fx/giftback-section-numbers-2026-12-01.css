@@ -1,0 +1,14 @@
+/* Giftback section numbers (2026-12-01): "01", "02"… before each section heading,
+   like Learn and the other articles (fx/ag-2026-11-27.css). Only when there are
+   two or more sections with headings. */
+main.gb2 .case-body { counter-reset: gb-sec; }
+main.gb2 .case-body:has(> .case-section > h2) .case-section > h2 { counter-increment: gb-sec; }
+main.gb2 .case-body:has(> .case-section > h2):has(> .case-section ~ .case-section > h2) .case-section > h2 { display: flex; gap: 12px; align-items: baseline; }
+main.gb2 .case-body:has(> .case-section > h2):has(> .case-section ~ .case-section > h2) .case-section > h2::before {
+  content: counter(gb-sec, decimal-leading-zero);
+  font-family: 'Handjet', 'Roboto Mono', monospace;
+  font-variation-settings: "ELGR" 1, "ELSH" 2;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}

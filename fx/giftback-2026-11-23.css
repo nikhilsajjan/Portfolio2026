@@ -1,0 +1,45 @@
+/* Giftback case study (2026-11-23): a labelled box where a picture or video
+   is still to come, and two pictures side by side. */
+.gb-todo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 16px;
+  border: 1px dashed var(--subtitle);
+  color: var(--subtitle);
+  font-style: italic;
+  text-align: center;
+  font-size: calc(14px * var(--fs, 1));
+  line-height: calc(19px * var(--fs, 1));
+}
+.gb-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gb-pair > * { min-width: 0; }
+/* numbered lists sit inside the text column, like the bullets */
+.essay .case-section ol { padding-left: 27px; }
+@media (max-width: 600px) { .gb-pair { grid-template-columns: 1fr; } }
+
+/* The experience (fx/giftback-try-2026-11-23): a 3D walk-in that only loads
+   once someone presses Try it, so the page stays light and a scroll over it
+   doesn't get caught by the frame before they choose to go in. */
+.gb-try-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--hm-ink, #242424); overflow: hidden; }
+.gb-try-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.gb-try-start {
+  position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 8px; padding: 16px;
+  border: 0; cursor: pointer; font: inherit; color: #F2F2F2;
+  background: radial-gradient(ellipse at 50% 60%, #F06A12 0%, #8a3a10 28%, #242424 70%);
+}
+.gb-try-title { font-size: calc(22px * var(--fs, 1)); line-height: 1.2; font-weight: 500; }
+.gb-try-sub { font-size: calc(13px * var(--fs, 1)); line-height: 1.5; opacity: .8; text-align: center; }
+.gb-try-start:hover .gb-try-title, .gb-try-start:focus-visible .gb-try-title { text-decoration: underline; text-underline-offset: 4px; }
+.gb-try figcaption a { color: inherit; }
+/* phones: taller, the walk needs the height */
+@media (max-width: 600px) { .gb-try-frame { aspect-ratio: 3 / 4; } }
+
+/* The experience runs wider than the 700px text column on bigger screens
+   (up to 1000px, centred on the column), the caption stays at text width */
+.gb-try { --gb-w: min(1000px, calc(100vw - 64px)); width: var(--gb-w); margin-inline: calc((100% - var(--gb-w)) / 2); }
+.gb-try figcaption { width: min(700px, 100%); margin-inline: auto; }
+@media (max-width: 767px) { .gb-try { --gb-w: 100%; } }
